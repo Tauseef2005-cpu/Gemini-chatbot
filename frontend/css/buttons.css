@@ -1,0 +1,120 @@
+/* Premium Interactive Buttons & UI Actions */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: var(--font-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-white);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Primary/Accent Action Button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+  border: none;
+  box-shadow: 0 4px 12px var(--accent-cyan-glow);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-cyan) 20%, var(--accent-purple) 100%);
+  box-shadow: 0 4px 20px var(--accent-cyan-glow), 0 0 10px var(--accent-purple-glow);
+  transform: translateY(-2px);
+}
+
+/* Glass/Ghost Icon Buttons */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-soft-gray);
+}
+
+.btn-icon:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--glass-border);
+  color: var(--text-white);
+}
+
+/* Magnetic Button Container (GSAP targeting) */
+.magnetic-wrapper {
+  display: inline-block;
+  position: relative;
+}
+
+/* Send message bubble button */
+.send-btn {
+  background: var(--accent-cyan);
+  color: var(--bg-near-black);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-fast);
+  box-shadow: 0 0 12px var(--accent-cyan-glow);
+}
+
+.send-btn:hover {
+  background: var(--accent-purple);
+  color: var(--text-white);
+  transform: scale(1.08) rotate(-15deg);
+  box-shadow: 0 0 18px var(--accent-purple-glow);
+}
+
+/* Floating Action Trigger Button */
+.floating-trigger {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-white);
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 99;
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-normal);
+}
+
+.floating-trigger:hover {
+  transform: rotate(90deg) scale(1.05);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px var(--accent-cyan-glow);
+}

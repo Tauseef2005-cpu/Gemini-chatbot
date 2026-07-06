@@ -1,0 +1,72 @@
+/* Theme-specific visual highlights and color overrides */
+
+/* Glass Theme */
+[data-theme="glass"] {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-hover: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-border-glow: rgba(255, 255, 255, 0.35);
+  --glass-blur: blur(30px);
+}
+
+/* Accent color definitions and styling */
+.accent-cyan-theme {
+  --accent-cyan: #06b6d4;
+  --accent-cyan-glow: rgba(6, 182, 212, 0.4);
+}
+
+.accent-purple-theme {
+  --accent-cyan: #a855f7;
+  --accent-cyan-glow: rgba(168, 85, 247, 0.4);
+}
+
+.accent-blue-theme {
+  --accent-cyan: #3b82f6;
+  --accent-cyan-glow: rgba(59, 130, 246, 0.4);
+}
+
+.accent-green-theme {
+  --accent-cyan: #10b981;
+  --accent-cyan-glow: rgba(16, 185, 129, 0.4);
+}
+
+.accent-orange-theme {
+  --accent-cyan: #f97316;
+  --accent-cyan-glow: rgba(249, 115, 22, 0.4);
+}
+
+/* Themes selectors mapping */
+.theme-preview-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform var(--transition-fast);
+}
+
+.theme-preview-dot:hover {
+  transform: scale(1.15);
+}
+
+.theme-preview-dot.active {
+  border-color: var(--text-white);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Custom backgrounds per theme mapping */
+body[data-theme="light"] #three-canvas-container {
+  opacity: 0.35;
+}
+
+body[data-theme="cyberpunk"] #three-canvas-container {
+  filter: hue-rotate(270deg) contrast(1.2);
+}
+
+body[data-theme="midnight"] #three-canvas-container {
+  opacity: 0.8;
+}
+
+body[data-theme="ocean"] #three-canvas-container {
+  filter: hue-rotate(180deg);
+}

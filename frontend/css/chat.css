@@ -1,0 +1,317 @@
+/* Chat Area Styling */
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Chat Welcome Screen */
+.chat-welcome {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.welcome-logo-container {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.welcome-title {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--text-soft-gray) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome-subtitle {
+  font-size: 16px;
+  color: var(--text-soft-gray);
+  margin-bottom: 40px;
+}
+
+/* Suggestion Cards */
+.suggestions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.suggestion-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition-normal);
+}
+
+.suggestion-card:hover {
+  background: rgba(6, 182, 212, 0.05);
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.1);
+}
+
+.suggestion-icon {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: var(--accent-cyan);
+}
+
+.suggestion-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 4px;
+}
+
+.suggestion-desc {
+  font-size: 12px;
+  color: var(--text-soft-gray);
+}
+
+/* Message Thread Viewport */
+.messages-viewport {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 24px 24px 180px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Individual Message Bubble styles */
+.message-row {
+  display: flex;
+  width: 100%;
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.message-row.assistant {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 80%;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  position: relative;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.message-row.user .message-bubble {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-bottom-right-radius: 4px;
+  color: var(--text-white);
+}
+
+.message-row.assistant .message-bubble {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-bottom-left-radius: 4px;
+  color: #e5e7eb;
+}
+
+/* Avatar badge */
+.message-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  color: var(--bg-near-black);
+}
+
+.message-row.user .message-avatar {
+  order: 2;
+  margin-right: 0;
+  margin-left: 12px;
+  background: var(--text-white);
+  color: var(--bg-near-black);
+}
+
+/* Message Meta & Action Footer */
+.message-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.message-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.message-bubble:hover .message-actions {
+  opacity: 1;
+}
+
+.message-action-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  transition: var(--transition-fast);
+}
+
+.message-action-btn:hover {
+  color: var(--text-white);
+}
+
+/* Chat Input Bar/Deck (premium floating card) */
+.input-deck-container {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 48px);
+  max-width: 800px;
+  z-index: 20;
+}
+
+.input-deck {
+  background: rgba(10, 14, 23, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 10px 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.chat-textarea {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  resize: none;
+  color: var(--text-white);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  outline: none;
+  max-height: 140px;
+  min-height: 24px;
+  padding: 8px 0;
+}
+
+.chat-textarea::placeholder {
+  color: var(--text-soft-gray);
+}
+
+/* Tool row inside input deck */
+.input-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 8px;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Uploaded file preview badges in input */
+.input-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.attachment-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+}
+
+.attachment-remove {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.attachment-remove:hover {
+  color: var(--status-danger);
+}
+
+/* Mode Selection badges (Reasoning, Coding, etc) */
+.mode-selector {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.mode-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 15px;
+  cursor: pointer;
+  color: var(--text-soft-gray);
+  transition: var(--transition-fast);
+}
+
+.mode-badge.active {
+  background: var(--accent-cyan);
+  color: var(--bg-near-black);
+  font-weight: 600;
+}
